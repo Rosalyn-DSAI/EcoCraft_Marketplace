@@ -27,7 +27,8 @@
         <p class="story-hero-note">
           From an artist creating a listing to a customer completing an order,
           every interaction depends on information that can be organized,
-          connected and managed.
+          connected and managed. MongoDB provides the foundation for these
+          interactions through flexible documents, references and aggregation.
         </p>
       </div>
       <figure class="story-art story-art--data">
@@ -47,17 +48,68 @@
         <p class="story-collection-count" aria-label="Five">05</p>
         <h2>One marketplace.</h2>
         <p>
-          Each collection supports a distinct part of the experience, while
-          references connect information with its own lifecycle.
+          Each collection serves a distinct purpose, while document references
+          connect information that is stored and managed independently.
         </p>
       </div>
       <ol class="story-collection-list">
         <li><span>01</span><strong>Users</strong><p>The customers, artists and administrators behind every interaction.</p></li>
-        <li><span>02</span><strong>Products</strong><p>Artist listings with price, materials, inventory and sustainability details.</p></li>
+        <li><span>02</span><strong>Products</strong><p>Artist listings with price, materials, inventory, sustainability and image URL references.</p></li>
         <li><span>03</span><strong>Cart</strong><p>A customer's selected products and quantities before checkout.</p></li>
         <li><span>04</span><strong>Orders</strong><p>Purchases with item, price and fulfillment snapshots.</p></li>
         <li><span>05</span><strong>Reviews</strong><p>Feedback linked to a customer, product and qualifying order.</p></li>
       </ol>
+    </section>
+
+    <section class="story-section story-data-relationships">
+      <div class="story-data-editorial-heading">
+        <p class="story-overline">THE RELATIONSHIPS BEHIND THE DATA</p>
+        <h2>Separate documents.<br /><em>Connected information.</em></h2>
+        <p>
+          EcoCraft's collections are connected through document identifiers.
+          Products reference their artists, carts and orders reference
+          customers and products, while reviews connect customers, products
+          and qualifying orders. These relationships allow information to be
+          maintained independently while remaining connected throughout the
+          application.
+        </p>
+      </div>
+      <figure class="story-data-diagram">
+        <img
+          src="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_Database_Relationships.svg') }}"
+          alt="Diagram of EcoCraft's users, products, cart, orders and reviews collections, showing embedded data and logical references between document identifiers."
+          width="1500"
+          height="1090"
+        />
+        <figcaption>
+          <span>EcoCraft's five MongoDB collections and their logical document references.</span>
+          <a
+            href="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_Database_Relationships.svg') }}"
+            target="_blank"
+            rel="noopener"
+          >
+            View full-size database relationship diagram
+          </a>
+        </figcaption>
+      </figure>
+      <div class="story-data-relationship-note">
+        <h3>Connected without relational foreign keys.</h3>
+        <p>
+          These connections are logical document references rather than
+          relational foreign-key constraints. EcoCraft's application logic
+          enforces the relevant relationships and business rules.
+        </p>
+        <p>
+          Verified product, order and review examples show how these
+          references connect the users, products, orders and reviews
+          collections without displaying complete account records.
+        </p>
+        <ul class="story-reference-paths" aria-label="Independent review references">
+          <li><code>customerId → users._id</code></li>
+          <li><code>productId → products._id</code></li>
+          <li><code>orderId → orders._id</code></li>
+        </ul>
+      </div>
     </section>
 
     <section class="story-section story-documents">
@@ -66,32 +118,185 @@
         <h2>Embed what belongs together.<br />Reference what lives on its own.</h2>
       </div>
       <div class="story-document-columns">
-        <article>
+        <article class="story-document-column story-document-column--embedded">
           <span class="story-document-label">EMBEDDED</span>
-          <h3>A useful snapshot, close at hand.</h3>
+          <h3>Related information, stored together.</h3>
           <p>
-            Cart items keep a product reference and quantity together. Order
-            items also retain product details and price information as a
-            snapshot, so the record describes the purchase as it was made.
+            The Scalloped Ceramic Catchall Bowl demonstrates how EcoCraft
+            embeds sustainability information directly within a product
+            document. Its sustainability object contains an array of practices
+            and a supporting description. Keeping this information within the
+            product document allows the application to retrieve related details
+            without querying a separate collection.
           </p>
-          <div class="story-document-sample" aria-label="Illustration of embedded order item data">
-            <span>order.items</span>
-            <code>{ productSnapshot, quantity, unitPrice, shipping }</code>
-          </div>
+          <details class="story-data-details">
+            <summary>View selected product sustainability fields</summary>
+            <figure class="story-document-example">
+              <pre class="story-data-code"><code>{
+  "title": "Scalloped Ceramic Catchall Bowl",
+  "materials": [
+    "recovered ceramic chips",
+    "casting mixture",
+    "pale finish"
+  ],
+  "sustainability": {
+    "practices": [
+      "recycled_materials",
+      "handmade_small_batch"
+    ],
+    "summary": "Made in small batches by Winona Heath using recovered ceramic chips, casting mixture, pale finish."
+  }
+}</code></pre>
+              <figcaption>
+                Selected document fields from the EcoCraft MongoDB database.
+              </figcaption>
+            </figure>
+          </details>
+
+          <h3 class="story-document-subheading">A useful snapshot, close at hand.</h3>
+          <p>
+            When a customer purchases the Scalloped Ceramic Catchall Bowl,
+            EcoCraft stores a snapshot of the product and its artist
+            information within the order document. The order item also retains
+            the purchase price, quantity, commission, estimated artist payout
+            and shipping information. This preserves the details of the
+            original purchase even when the product listing is subsequently
+            updated.
+          </p>
+          <details class="story-data-details">
+            <summary>View selected order item and order status fields</summary>
+            <figure class="story-document-example">
+              <pre class="story-data-code"><code>{
+  "items": [
+    {
+      "productId": { "$oid": "6b0777b0…fea0" },
+      "productSnapshot": {
+        "title": "Scalloped Ceramic Catchall Bowl",
+        "artistId": { "$oid": "6b075a15…e5f0" },
+        "artistName": "Winona Heath"
+      },
+      "quantity": 1,
+      "unitPrice": { "$numberDecimal": "36.00" },
+      "commissionRate": 6,
+      "commissionAmount": { "$numberDecimal": "2.16" },
+      "artistPayout": { "$numberDecimal": "33.84" },
+      "status": "active",
+      "shipping": { "status": "shipped" }
+    }
+  ],
+  "orderStatus": "shipped"
+}</code></pre>
+              <figcaption>
+                Selected document fields from the EcoCraft MongoDB database.
+                ObjectIds are abbreviated for readability and are not
+                complete, executable Extended JSON values. Decimal128 values
+                use MongoDB Extended JSON notation.
+              </figcaption>
+            </figure>
+          </details>
         </article>
-        <article>
+        <article class="story-document-column story-document-column--referenced">
           <span class="story-document-label">REFERENCED</span>
           <h3>A connection between separate records.</h3>
           <p>
-            Products reference their artist. Carts and orders reference their
-            customer, while reviews connect the customer, product and order
-            they belong to.
+            Rather than duplicating customer, product and order information
+            within a review, EcoCraft stores references to their respective
+            documents. The review of the Scalloped Ceramic Catchall Bowl
+            demonstrates how customerId, productId and orderId connect
+            customer feedback to the corresponding marketplace records. These
+            references allow related information to remain connected while
+            being stored and maintained independently.
           </p>
-          <div class="story-document-sample story-document-sample--reference" aria-label="Illustration of document references">
-            <span>review</span>
-            <code>customerId → productId → orderId</code>
-          </div>
+          <details class="story-data-details">
+            <summary>View selected review fields and references</summary>
+            <figure class="story-document-example">
+              <pre class="story-data-code"><code>{
+  "productId": { "$oid": "6b0777b0…fea0" },
+  "customerId": { "$oid": "6b075331…f968" },
+  "orderId": { "$oid": "6b07945f…fd4a" },
+  "rating": 5,
+  "active": true,
+  "comment": "The bowl looks great and works well for holding keys."
+}</code></pre>
+              <figcaption>
+                Selected document fields from the EcoCraft MongoDB database.
+                ObjectIds are abbreviated for readability and are not
+                complete, executable Extended JSON values.
+              </figcaption>
+            </figure>
+          </details>
+          <p class="story-reference-explanation">
+            Each abbreviated reference matches the corresponding user,
+            product or shipped order document. They are logical ObjectId
+            references, not foreign-key constraints.
+          </p>
         </article>
+      </div>
+    </section>
+
+    <section class="story-section story-flexible-documents">
+      <div class="story-section-heading">
+        <p class="story-overline">FLEXIBILITY WITH STRUCTURE</p>
+        <h2>One collection.<br /><em>Different needs.</em></h2>
+        <p>
+          Customers, artists and administrators share the same users
+          collection, but their responsibilities require different
+          information. MongoDB allows these documents to share common fields
+          while accommodating information specific to each role.
+        </p>
+      </div>
+      <div class="story-flex-document-grid">
+        <article class="story-flex-document story-flex-document--customer">
+          <p class="story-document-label">CUSTOMER DOCUMENT</p>
+          <h3>Shared account details, with a nested address.</h3>
+          <p>
+            Common account information and an embedded address object support
+            the customer shopping and delivery experience.
+          </p>
+          <pre class="story-data-code"><code>{
+  "role": "customer",
+  "personalInfo": {
+    "firstName": "Olivia",
+    "lastName": "Brooks",
+    "address": {
+      "city": "Warrensburg",
+      "state": "Missouri",
+      "country": "United States"
+    }
+  }
+}</code></pre>
+        </article>
+        <article class="story-flex-document story-flex-document--artist">
+          <p class="story-document-label">ARTIST DOCUMENT</p>
+          <h3>Shared account details, with artist-specific information.</h3>
+          <p>
+            Additional profile and onboarding information supports the
+            artist's participation in the marketplace.
+          </p>
+          <pre class="story-data-code"><code>{
+  "role": "artist",
+  "personalInfo": {
+    "firstName": "Winona",
+    "lastName": "Heath"
+  },
+  "artistProfile": {
+    "originStory": "I make terrazzo-style trays, soap dishes, and plant saucers using chips recovered from broken ceramic pieces.",
+    "onboardingStatus": "approved"
+  }
+}</code></pre>
+        </article>
+      </div>
+      <p class="story-document-caption story-flex-caption">
+        Selected documents from the EcoCraft users collection, demonstrating
+        different document structures within the same collection.
+      </p>
+      <div class="story-flex-note">
+        <h3>Flexible does not mean unstructured.</h3>
+        <p>
+          EcoCraft combines MongoDB's flexible document model with validation
+          rules. Documents share common account fields while accommodating
+          information specific to different user roles.
+        </p>
       </div>
     </section>
 
@@ -107,10 +312,10 @@
         </p>
       </div>
       <div class="story-crud-list">
-        <article><span>C</span><div><h3>Create</h3><p>Register an account, submit a listing or leave an eligible review.</p></div></article>
-        <article><span>R</span><div><h3>Read</h3><p>Explore products, retrieve orders and view marketplace information.</p></div></article>
-        <article><span>U</span><div><h3>Update</h3><p>Edit eligible listings, adjust a cart or update shipping progress.</p></div></article>
-        <article><span>D</span><div><h3>Delete</h3><p>Remove cart items and other records where the user is permitted.</p></div></article>
+        <article><span>C</span><div><h3>Create</h3><p>Register an account, submit a product listing, create an order or leave an eligible review.</p></div></article>
+        <article><span>R</span><div><h3>Read</h3><p>Browse products, retrieve orders, view artist information and access marketplace insights.</p></div></article>
+        <article><span>U</span><div><h3>Update</h3><p>Edit eligible listings, adjust cart quantities, approve artists or update shipping progress.</p></div></article>
+        <article><span>D</span><div><h3>Delete</h3><p>Remove cart items and eligible reviews, or soft-delete product listings where permitted.</p></div></article>
       </div>
     </section>
 
@@ -135,6 +340,14 @@
       <p class="story-caveat story-checkout-note">
         This is a coursework checkout demonstration; no payment is processed.
       </p>
+      <div class="story-checkout-atomic">
+        <h3>All or nothing.</h3>
+        <p>
+          MongoDB transactions help ensure that an order is not created without
+          its associated inventory and cart updates. These operations succeed
+          together or are rolled back together.
+        </p>
+      </div>
     </section>
 
     <section class="story-section story-insights">
@@ -177,18 +390,285 @@
       </div>
     </section>
 
+    <section class="story-section story-analysis-detail story-analysis-detail--catalog">
+      <div class="story-analysis-heading">
+        <p class="story-overline">01 / CATALOG AGGREGATION</p>
+        <h2>Understanding the marketplace.</h2>
+        <p class="story-analysis-question">
+          <strong>Business question</strong>
+          How many available products belong to each category, and what is
+          their average price?
+        </p>
+        <p>
+          MongoDB filters eligible products, groups them by category,
+          calculates product counts and average prices, and returns the
+          organized results directly to the application.
+        </p>
+      </div>
+      <figure class="story-data-diagram">
+        <img
+          src="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_Catalog_Aggregation.svg') }}"
+          alt="Catalog aggregation pipeline: MongoDB matches eligible approved, listed, active, in-stock products, groups by category, sorts by product count and category, then limits the results to 30."
+          width="1400"
+          height="785"
+        />
+        <figcaption>
+          <span>MongoDB performs the category grouping and price arithmetic.</span>
+          <a
+            href="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_Catalog_Aggregation.svg') }}"
+            target="_blank"
+            rel="noopener"
+          >
+            View full-size catalog aggregation diagram
+          </a>
+        </figcaption>
+      </figure>
+      <ol class="story-pipeline-stages">
+        <li><code>$match</code><span>Select approved, listed products that are active, in stock and owned by eligible artists.</span></li>
+        <li><code>$group</code><span>Group by category; use <code>$sum</code> to count products and <code>$avg</code> to average prices.</span></li>
+        <li><code>$sort</code><span>Sort by descending product count, then by category ascending.</span></li>
+        <li><code>$limit</code><span>Return up to 30 categories.</span></li>
+      </ol>
+      <details class="story-data-details story-pipeline-code">
+        <summary>View MongoDB aggregation code</summary>
+        <pre class="story-data-code"><code>match = {
+    **LISTED_PRODUCT,
+    'inventory.quantityAvailable': {'$gt': 0},
+    'artistId': {'$in': eligible_artist_ids(db)},
+}
+pipeline = [
+    {'$match': match},
+    {'$group': {
+        '_id': '$category',
+        'productCount': {'$sum': 1},
+        'averagePrice': {'$avg': '$price'},
+    }},
+    {'$sort': {'productCount': -1, '_id': 1}},
+    {'$limit': 30},
+]
+docs = db.products.aggregate(pipeline)</code></pre>
+      </details>
+      <p class="story-analysis-note">
+        The <code>LISTED_PRODUCT</code> helper requires approved, listed
+        products that are not inactive; <code>eligible_artist_ids(db)</code>
+        queries users for approved, active artists. Together with the stock
+        condition, the results describe the variety of available products and
+        pricing across categories.
+      </p>
+    </section>
+
+    <section class="story-section story-analysis-detail story-analysis-detail--artist">
+      <div class="story-analysis-heading">
+        <p class="story-overline">02 / ARTIST INSIGHTS</p>
+        <h2>Understanding individual performance.</h2>
+        <p class="story-analysis-question">
+          <strong>Business question</strong>
+          How are an artist's products performing, and what are their sales,
+          commissions and estimated payouts?
+        </p>
+        <p>
+          MongoDB retrieves orders within the selected period and separates
+          embedded order items to identify those belonging to the artist.
+          Python then processes the returned items to calculate sales,
+          commissions, estimated payouts and product rankings.
+        </p>
+      </div>
+      <figure class="story-data-diagram">
+        <img
+          src="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_Artist_Insights_Pipeline.svg') }}"
+          alt="Artist Insights pipeline: MongoDB matches orders by date and artist, unwinds items, filters to the authenticated artist and projects the order ID and item; Python groups, calculates and ranks results."
+          width="1400"
+          height="850"
+        />
+        <figcaption>
+          <span>MongoDB selects the artist's order items; Python performs grouping and monetary calculations.</span>
+          <a
+            href="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_Artist_Insights_Pipeline.svg') }}"
+            target="_blank"
+            rel="noopener"
+          >
+            View full-size Artist Insights pipeline diagram
+          </a>
+        </figcaption>
+      </figure>
+      <ol class="story-pipeline-stages">
+        <li><code>$match</code><span>Find orders in the selected date range containing products belonging to the artist.</span></li>
+        <li><code>$unwind</code><span>Separate the embedded <code>items</code> array into individual aggregation records.</span></li>
+        <li><code>$match</code><span>Keep only items whose <code>productSnapshot.artistId</code> is the authenticated artist.</span></li>
+        <li><code>$project</code><span>Return the order identifier and the matching item.</span></li>
+      </ol>
+      <details class="story-data-details story-pipeline-code">
+        <summary>View MongoDB pipeline and Python grouping code</summary>
+        <pre class="story-data-code"><code>def artist_orders_in(db, artist_id, lo, hi):
+    pipeline = [
+        {'$match': {'createdAt': {'$gte': lo, '$lt': hi}, 'items.productSnapshot.artistId': artist_id}},
+        {'$unwind': '$items'},
+        {'$match': {'items.productSnapshot.artistId': artist_id}},
+        {'$project': {'_id': 1, 'item': '$items'}},
+    ]
+    orders = {}
+    for row in db.orders.aggregate(pipeline):
+        orders.setdefault(row['_id'], []).append(row['item'])
+    return orders</code></pre>
+      </details>
+      <p class="story-analysis-note">
+        After MongoDB returns the matching records, Python groups items by
+        order, classifies fulfillment status, sums <code>unitPrice ×
+        quantity</code>, stored commission and artist payout for active,
+        shipped items, then groups and ranks products by gross sales.
+      </p>
+      <div class="story-analysis-closing">
+        <h3>From sales to estimated payouts.</h3>
+        <p>
+          Only active, shipped order items contribute to gross sales,
+          commissions and estimated net payouts. Pending and cancelled items
+          are excluded from monetary calculations, while order-status
+          information remains available for monitoring fulfillment.
+        </p>
+        <p class="story-order-example">
+          <strong>One verified demonstration order, not total artist performance:</strong>
+          Gross sales: $36.00 × 1 = $36.00 · Commission: $36.00 × 6% = $2.16 ·
+          Estimated artist payout: $36.00 − $2.16 = $33.84.
+        </p>
+      </div>
+    </section>
+
+    <section class="story-section story-analysis-detail story-analysis-detail--marketpulse">
+      <div class="story-analysis-heading">
+        <p class="story-overline">03 / MARKETPULSE</p>
+        <h2>Seeing the bigger picture.</h2>
+        <p class="story-analysis-question">
+          <strong>Business question</strong>
+          How is EcoCraft performing as a marketplace, and which products and
+          artists are contributing to its activity?
+        </p>
+        <p>
+          MarketPulse combines MongoDB queries and aggregation pipelines with
+          Python calculations to provide administrators with information
+          about sales, commissions, customer growth, artist growth and product
+          performance.
+        </p>
+      </div>
+      <figure class="story-data-diagram">
+        <img
+          src="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_MarketPulse_Pipeline.svg') }}"
+          alt="MarketPulse pipelines: MongoDB selects orders and derives local dates for Python revenue and commission calculations, then groups active shipped order items by product to find last sale dates for slow-mover analysis."
+          width="1400"
+          height="1000"
+        />
+        <figcaption>
+          <span>MongoDB supplies pipeline results; Python calculates growth metrics and interprets product performance.</span>
+          <a
+            href="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_MarketPulse_Pipeline.svg') }}"
+            target="_blank"
+            rel="noopener"
+          >
+            View full-size MarketPulse pipeline diagram
+          </a>
+        </figcaption>
+      </figure>
+      <div class="story-marketpulse-pipelines">
+        <article>
+          <span class="story-insight-index">A / REVENUE AND COMMISSION TRENDS</span>
+          <h3>Orders by local calendar date.</h3>
+          <p>
+            MongoDB filters orders by date and uses
+            <code>$dateToString</code> within <code>$project</code> to derive
+            the local calendar date. Python processes the returned order
+            items, calculates gross sales and commissions, and groups the
+            results into the applicable reporting periods.
+          </p>
+          <details class="story-data-details story-pipeline-code">
+            <summary>View the orders aggregation code</summary>
+            <pre class="story-data-code"><code>def _orders(db, window):
+    lo = window['prev_lo'] if window['compare'] else window['lo']
+    return db.orders.aggregate([
+        {'$match': {'createdAt': {'$gte': lo, '$lt': window['hi']}}},
+        {'$project': {
+            'createdAt': 1, 'items': 1,
+            'localDay': {'$dateToString': {
+                'format': '%Y-%m-%d', 'date': '$createdAt',
+                'timezone': window['timezone'],
+            }},
+        }},
+    ])</code></pre>
+          </details>
+        </article>
+        <article>
+          <span class="story-insight-index">B / MOST RECENT QUALIFYING SALE</span>
+          <h3>Identifying slow-moving products.</h3>
+          <p>
+            MongoDB selects orders with valid creation dates, unwinds embedded
+            order items, retains active and shipped items, and groups by
+            product using <code>$max</code> to identify the most recent
+            qualifying order creation date. Python compares these results with
+            current listed inventory to identify slow-moving products.
+          </p>
+          <details class="story-data-details story-pipeline-code">
+            <summary>View the MongoDB last-sale pipeline</summary>
+            <pre class="story-data-code"><code>[
+    {
+        '$match': {
+            'createdAt': {'$type': 'date'},
+        },
+    },
+    {'$unwind': '$items'},
+    {
+        '$match': {
+            'items.status': 'active',
+            'items.shipping.status': 'shipped',
+        },
+    },
+    {
+        '$group': {
+            '_id': '$items.productId',
+            'lastSoldAt': {'$max': '$createdAt'},
+        },
+    },
+]</code></pre>
+          </details>
+        </article>
+      </div>
+      <div class="story-analysis-closing">
+        <h3>Measuring meaningful marketplace activity.</h3>
+        <p>
+          MarketPulse calculates sales and commissions from active, shipped
+          order items. Artist growth counts currently approved artists
+          registered within the selected period, excluding pending and
+          rejected artists.
+        </p>
+        <p class="story-caveat">
+          Some historical breakdowns use current product and artist status
+          because historical status changes are not recorded. Monetary
+          reporting periods use order creation dates.
+        </p>
+      </div>
+    </section>
+
     <section class="story-trust story-section">
       <p class="story-overline">BUILDING TRUST THROUGH DATA</p>
       <div>
         <h2>Reliable experiences start with careful handling.</h2>
         <p>
-          EcoCraft combines application-level validation, role-based access and
-          controlled database operations to help protect marketplace
-          information and keep interactions consistent.
+          EcoCraft combines application-level validation, role-based access,
+          MongoDB validation rules, indexes and transactions to maintain
+          consistent marketplace information.
         </p>
-        <p>
-          Project documentation also describes Atlas-side validators and
-          indexes, configured manually, as additional data constraints.
+        <dl class="story-trust-explanations">
+          <div><dt>Validation</dt><dd>Checks document structure, required fields and permitted values.</dd></div>
+          <div><dt>Role-based permissions</dt><dd>Controls which operations customers, artists and administrators can perform.</dd></div>
+          <div><dt>Unique indexes</dt><dd>Help prevent duplicate carts for a customer and duplicate reviews for the same customer, order and product combination.</dd></div>
+          <div><dt>Transactions</dt><dd>Keep checkout operations consistent when multiple records must be updated together.</dd></div>
+        </dl>
+        <p class="story-caveat">
+          Atlas-side validators and indexes are applied manually and
+          supplement application checks. The review index is a partial
+          compound unique index; its partial filter condition has not yet been
+          verified.
+        </p>
+        <p class="story-platform-note">
+          Flask uses Jinja2 for server-side HTML templating. Cloudinary hosts
+          product images, while MongoDB stores their URL references.
         </p>
       </div>
     </section>

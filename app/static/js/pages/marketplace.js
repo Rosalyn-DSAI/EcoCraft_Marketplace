@@ -303,7 +303,10 @@
     $('sign-out').hidden = !state.user;
     if (name === 'auth') $('dashboard-nav').hidden = true;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (name === 'catalog') showCatalogHome(refreshHomeView);
+    if (name === 'catalog') {
+      updateFilterAccordionSections();
+      showCatalogHome(refreshHomeView);
+    }
     if (name === 'admin-analytics') window.MarketPulse?.show({ call, notify });
     if (name === 'artist-insights')
       window.ArtistInsights?.show({ call, notify });
@@ -508,6 +511,8 @@
     run(refreshCatalog);
   };
   searchForm.addEventListener('change', (event) => {
+    if (event.target.matches('.filter-checks input[type="checkbox"]'))
+      updateFilterAccordion(event.target.closest('.filter-checks').id);
     if (event.target.matches('#sort, #min-price, #max-price, .filter-checks input[type="checkbox"]'))
       searchForm.requestSubmit();
   });
@@ -540,6 +545,28 @@
     $(id)
       .querySelectorAll('input[type="checkbox"]')
       .forEach((i) => (i.checked = values.includes(i.value)));
+    updateFilterAccordion(id);
+  }
+  function setFilterAccordionExpanded(id, expanded) {
+    const fieldset = $(id);
+    const toggle = fieldset
+      .closest('.filter-accordion')
+      .querySelector('.filter-accordion-toggle');
+    fieldset.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+  function updateFilterAccordion(id) {
+    const fieldset = $(id);
+    const wrapper = fieldset.closest('.filter-accordion');
+    const selectedCount = checkedValues(id).length;
+    wrapper.querySelector('.filter-selected-count').textContent =
+      selectedCount ? `(${selectedCount})` : '';
+    if (selectedCount) setFilterAccordionExpanded(id, true);
+  }
+  function updateFilterAccordionSections() {
+    ['category-checks', 'material-checks', 'practice-checks'].forEach(
+      updateFilterAccordion,
+    );
   }
   function renderChecks(id, legend, values) {
     const keep = checkedValues(id);
@@ -551,7 +578,15 @@
             `<label><input type="checkbox" value="${esc(v)}"${keep.includes(v) ? ' checked' : ''} /> ${esc(v)}</label>`,
         )
         .join('');
+    updateFilterAccordion(id);
   }
+  searchForm.addEventListener('click', (event) => {
+    const toggle = event.target.closest('.filter-accordion-toggle');
+    if (!toggle) return;
+    const fieldset = $(toggle.getAttribute('aria-controls'));
+    setFilterAccordionExpanded(fieldset.id, fieldset.hidden);
+  });
+  updateFilterAccordionSections();
   $('clear-search').onclick = () => {
     resetFilters();
     state.catalogPage = 1;

@@ -13,32 +13,80 @@
         maxlength="80"
         placeholder="Titles, descriptions or tags"
     /></label>
-    <fieldset class="filter-checks" id="category-checks">
-      <legend>Category</legend>
-    </fieldset>
-    <fieldset class="filter-checks" id="material-checks">
-      <legend>Materials</legend>
-    </fieldset>
-    <fieldset class="filter-checks" id="practice-checks">
-      <legend>Sustainability</legend>
-      <label
-        ><input type="checkbox" value="recycled_materials" /> Recycled materials</label
+    <div class="filter-accordion">
+      <button
+        class="filter-accordion-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="category-checks"
       >
-      <label><input type="checkbox" value="upcycled" /> Upcycled</label>
-      <label><input type="checkbox" value="organic" /> Organic</label>
-      <label
-        ><input type="checkbox" value="locally_sourced" /> Locally sourced</label
+        <span>Category</span>
+        <span class="filter-selected-count" aria-live="polite"></span>
+        <span class="filter-accordion-chevron" aria-hidden="true"></span>
+      </button>
+      <fieldset
+        class="filter-checks filter-accordion-options"
+        id="category-checks"
+        hidden
       >
-      <label
-        ><input type="checkbox" value="zero_waste_packaging" /> Zero-waste packaging</label
+        <legend>Category</legend>
+      </fieldset>
+    </div>
+    <div class="filter-accordion">
+      <button
+        class="filter-accordion-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="material-checks"
       >
-      <label
-        ><input type="checkbox" value="handmade_small_batch" /> Handmade small batch</label
+        <span>Materials</span>
+        <span class="filter-selected-count" aria-live="polite"></span>
+        <span class="filter-accordion-chevron" aria-hidden="true"></span>
+      </button>
+      <fieldset
+        class="filter-checks filter-accordion-options"
+        id="material-checks"
+        hidden
       >
-      <label
-        ><input type="checkbox" value="non_toxic_finishes" /> Non-toxic finishes</label
+        <legend>Materials</legend>
+      </fieldset>
+    </div>
+    <div class="filter-accordion">
+      <button
+        class="filter-accordion-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="practice-checks"
       >
-    </fieldset>
+        <span>Sustainability</span>
+        <span class="filter-selected-count" aria-live="polite"></span>
+        <span class="filter-accordion-chevron" aria-hidden="true"></span>
+      </button>
+      <fieldset
+        class="filter-checks filter-accordion-options"
+        id="practice-checks"
+        hidden
+      >
+        <legend>Sustainability</legend>
+        <label
+          ><input type="checkbox" value="recycled_materials" /> Recycled materials</label
+        >
+        <label><input type="checkbox" value="upcycled" /> Upcycled</label>
+        <label><input type="checkbox" value="organic" /> Organic</label>
+        <label
+          ><input type="checkbox" value="locally_sourced" /> Locally sourced</label
+        >
+        <label
+          ><input type="checkbox" value="zero_waste_packaging" /> Zero-waste packaging</label
+        >
+        <label
+          ><input type="checkbox" value="handmade_small_batch" /> Handmade small batch</label
+        >
+        <label
+          ><input type="checkbox" value="non_toxic_finishes" /> Non-toxic finishes</label
+        >
+      </fieldset>
+    </div>
     <label
       >Sort by<select id="sort">
         <option value="newest">Newest</option>
