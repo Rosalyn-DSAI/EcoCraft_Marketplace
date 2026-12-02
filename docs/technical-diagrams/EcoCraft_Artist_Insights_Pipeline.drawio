@@ -1,0 +1,168 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="EcoCraft_Artist_Insights_Pipeline" name="Artist Insights pipeline">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1400" pageHeight="850" background="#f7f5ef" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" parent="1" style="rounded=0;arcSize=8;fillColor=#f7f5ef;strokeColor=#f7f5ef;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="850" width="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="v1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#c1754c;fontStyle=1;spacing=0;" value="ECOCRAFT  /  TECHNICAL STORY  /  05" vertex="1">
+          <mxGeometry height="22" width="1312" x="44" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Georgia;fontSize=36;fontColor=#153d30;fontStyle=0;spacing=0;" value="Artist Insights pipeline" vertex="1">
+          <mxGeometry height="52" width="1312" x="44" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=19;fontColor=#677b6f;fontStyle=0;spacing=0;" value="Business question: how are an individual artist’s products performing within a selected period?" vertex="1">
+          <mxGeometry height="35" width="1312" x="44" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" style="rounded=0;arcSize=8;fillColor=#dbe5db;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="2" width="1312" x="44" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="a" parent="1" style="rounded=1;arcSize=8;fillColor=#e6f2e7;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="145" width="310" x="44" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="MONGODB / 01" vertex="1">
+          <mxGeometry height="21" width="278" x="60" y="213" as="geometry" />
+        </mxCell>
+        <mxCell id="v5" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="$match" vertex="1">
+          <mxGeometry height="30" width="278" x="60" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Order createdAt in range;&#xa;contains artist’s products." vertex="1">
+          <mxGeometry height="71" width="278" x="60" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="b" parent="1" style="rounded=1;arcSize=8;fillColor=#e6f2e7;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="145" width="310" x="378" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="MONGODB / 02" vertex="1">
+          <mxGeometry height="21" width="278" x="394" y="213" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="$unwind" vertex="1">
+          <mxGeometry height="30" width="278" x="394" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="v9" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Separate $items array&#xa;into individual rows." vertex="1">
+          <mxGeometry height="71" width="278" x="394" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" style="rounded=1;arcSize=8;fillColor=#e6f2e7;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="145" width="310" x="712" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="v10" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="MONGODB / 03" vertex="1">
+          <mxGeometry height="21" width="278" x="728" y="213" as="geometry" />
+        </mxCell>
+        <mxCell id="v11" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="$match" vertex="1">
+          <mxGeometry height="30" width="278" x="728" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="v12" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Keep only the caller’s&#xa;productSnapshot.artistId." vertex="1">
+          <mxGeometry height="71" width="278" x="728" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="d" parent="1" style="rounded=1;arcSize=8;fillColor=#e6f2e7;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="145" width="310" x="1046" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="v13" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="MONGODB / 04" vertex="1">
+          <mxGeometry height="21" width="278" x="1062" y="213" as="geometry" />
+        </mxCell>
+        <mxCell id="v14" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="$project" vertex="1">
+          <mxGeometry height="30" width="278" x="1062" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="v15" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Return order _id&#xa;and item: $items." vertex="1">
+          <mxGeometry height="71" width="278" x="1062" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="v16" edge="1" parent="1" source="a" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="b" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v17" edge="1" parent="1" source="b" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="c" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v18" edge="1" parent="1" source="c" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="d" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group" parent="1" style="rounded=1;arcSize=8;fillColor=#f1e5d8;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="185" width="310" x="44" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="v19" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="PYTHON / 05" vertex="1">
+          <mxGeometry height="21" width="278" x="60" y="433" as="geometry" />
+        </mxCell>
+        <mxCell id="v20" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="Group by order" vertex="1">
+          <mxGeometry height="30" width="278" x="60" y="459" as="geometry" />
+        </mxCell>
+        <mxCell id="v21" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Python collects items&#xa;by order identifier;&#xa;classifies order status." vertex="1">
+          <mxGeometry height="111" width="278" x="60" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="sales" parent="1" style="rounded=1;arcSize=8;fillColor=#f1e5d8;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="185" width="310" x="378" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="v22" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="PYTHON / 06" vertex="1">
+          <mxGeometry height="21" width="278" x="394" y="433" as="geometry" />
+        </mxCell>
+        <mxCell id="v23" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="Calculate sales" vertex="1">
+          <mxGeometry height="30" width="278" x="394" y="459" as="geometry" />
+        </mxCell>
+        <mxCell id="v24" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Active + shipped only.&#xa;Gross = unitPrice × quantity;&#xa;sum stored commission&#xa;and artistPayout." vertex="1">
+          <mxGeometry height="111" width="278" x="394" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="rank" parent="1" style="rounded=1;arcSize=8;fillColor=#f1e5d8;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="185" width="310" x="712" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="v25" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="PYTHON / 07" vertex="1">
+          <mxGeometry height="21" width="278" x="728" y="433" as="geometry" />
+        </mxCell>
+        <mxCell id="v26" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="Rank products" vertex="1">
+          <mxGeometry height="30" width="278" x="728" y="459" as="geometry" />
+        </mxCell>
+        <mxCell id="v27" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Group by product ID;&#xa;sum units, gross and payout;&#xa;rank by gross sales." vertex="1">
+          <mxGeometry height="111" width="278" x="728" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="dash" parent="1" style="rounded=1;arcSize=8;fillColor=#1e4b3d;strokeColor=#1e4b3d;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="185" width="310" x="1046" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="v28" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#dbe5db;fontStyle=1;spacing=0;" value="OUTPUT" vertex="1">
+          <mxGeometry height="21" width="278" x="1062" y="433" as="geometry" />
+        </mxCell>
+        <mxCell id="v29" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#ffffff;fontStyle=1;spacing=0;" value="Artist Insights" vertex="1">
+          <mxGeometry height="30" width="278" x="1062" y="459" as="geometry" />
+        </mxCell>
+        <mxCell id="v30" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#ffffff;fontStyle=0;spacing=0;" value="KPIs, status counts,&#xa;product rankings and&#xa;previous-period comparison." vertex="1">
+          <mxGeometry height="111" width="278" x="1062" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="v31" edge="1" parent="1" source="d" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="group" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1201" y="387" />
+              <mxPoint x="199" y="387" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32" edge="1" parent="1" source="group" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="sales" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v33" edge="1" parent="1" source="sales" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="rank" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v34" edge="1" parent="1" source="rank" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="dash" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v35" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=19;fontColor=#153d30;fontStyle=0;spacing=0;" value="MongoDB selects the artist’s order items. Python groups and calculates monetary KPIs.&#xa;Pending and cancelled items remain in status counts, but not monetary totals." vertex="1">
+          <mxGeometry height="54" width="1312" x="44" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="v36" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=16;fontColor=#677b6f;fontStyle=0;spacing=0;" value="Artist-only endpoint: GET /api/orders/insights. Periods use order creation dates, not shipping dates." vertex="1">
+          <mxGeometry height="25" width="1312" x="44" y="737" as="geometry" />
+        </mxCell>
+        <mxCell id="footrule" parent="1" style="rounded=0;arcSize=8;fillColor=#dbe5db;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1312" x="44" y="807" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,154 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="EcoCraft_System_Architecture" name="EcoCraft system architecture">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1400" pageHeight="840" background="#f7f5ef" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" parent="1" style="rounded=0;arcSize=8;fillColor=#f7f5ef;strokeColor=#f7f5ef;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="840" width="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="v1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#c1754c;fontStyle=1;spacing=0;" value="ECOCRAFT  /  TECHNICAL STORY  /  01" vertex="1">
+          <mxGeometry height="22" width="1312" x="44" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Georgia;fontSize=36;fontColor=#153d30;fontStyle=0;spacing=0;" value="EcoCraft system architecture" vertex="1">
+          <mxGeometry height="52" width="1312" x="44" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=19;fontColor=#677b6f;fontStyle=0;spacing=0;" value="Three user roles, one Flask application, two external data services." vertex="1">
+          <mxGeometry height="35" width="1312" x="44" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" style="rounded=0;arcSize=8;fillColor=#dbe5db;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="2" width="1312" x="44" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="roles" parent="1" style="rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="134" width="310" x="44" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="01 / PEOPLE" vertex="1">
+          <mxGeometry height="21" width="278" x="60" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="v5" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="Marketplace users" vertex="1">
+          <mxGeometry height="30" width="278" x="60" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Customers • Artists • Administrators&#xa;Role-specific pages and actions" vertex="1">
+          <mxGeometry height="60" width="278" x="60" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" style="rounded=1;arcSize=8;fillColor=#e6f2e7;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="134" width="465" x="410" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="02 / FRONTEND" vertex="1">
+          <mxGeometry height="21" width="433" x="426" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="Web browser" vertex="1">
+          <mxGeometry height="30" width="433" x="426" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="v9" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="HTML, CSS and JavaScript&#xa;JWT + page in sessionStorage" vertex="1">
+          <mxGeometry height="60" width="433" x="426" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" parent="1" style="rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="134" width="356" x="1000" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="v10" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="05 / IMAGE HOSTING" vertex="1">
+          <mxGeometry height="21" width="324" x="1016" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="v11" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="Cloudinary" vertex="1">
+          <mxGeometry height="30" width="324" x="1016" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="v12" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Hosted product images&#xa;Returns validated HTTPS URLs" vertex="1">
+          <mxGeometry height="60" width="324" x="1016" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="flask" parent="1" style="rounded=1;arcSize=8;fillColor=#1e4b3d;strokeColor=#1e4b3d;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="160" width="465" x="410" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="v13" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#dbe5db;fontStyle=1;spacing=0;" value="03 / APPLICATION" vertex="1">
+          <mxGeometry height="21" width="433" x="426" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="v14" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#ffffff;fontStyle=1;spacing=0;" value="Flask + Python" vertex="1">
+          <mxGeometry height="30" width="433" x="426" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="v15" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#ffffff;fontStyle=0;spacing=0;" value="Server-side HTML rendering with Jinja2&#xa;JSON API endpoints&#xa;JWT verification, role checks and input validation&#xa;Business logic and analytical calculations&#xa;" vertex="1">
+          <mxGeometry height="86" width="433" x="426" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;arcSize=8;fillColor=#e6f2e7;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="160" width="356" x="1000" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="v16" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="04 / DATABASE" vertex="1">
+          <mxGeometry height="21" width="324" x="1016" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="v17" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="MongoDB Atlas" vertex="1">
+          <mxGeometry height="30" width="324" x="1016" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="v18" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="users • products • cart&#xa;orders • reviews&#xa;Documents, indexes, transactions" vertex="1">
+          <mxGeometry height="86" width="324" x="1016" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="insights" parent="1" style="rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="160" width="310" x="44" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="v19" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#8c5135;fontStyle=1;spacing=0;" value="06 / OUTPUTS" vertex="1">
+          <mxGeometry height="21" width="278" x="60" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="v20" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="Analytical views" vertex="1">
+          <mxGeometry height="30" width="278" x="60" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="v21" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#153d30;fontStyle=0;spacing=0;" value="Catalog category insights&#xa;Artist Insights&#xa;MarketPulse (administrator)" vertex="1">
+          <mxGeometry height="86" width="278" x="60" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="v22" edge="1" parent="1" source="roles" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="browser" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v23" edge="1" parent="1" source="browser" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="flask" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v24" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#677b6f;fontStyle=1;spacing=0;" value="HTTP / JSON" vertex="1">
+          <mxGeometry height="24" width="185" x="550" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="v25" edge="1" parent="1" source="flask" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="db" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v26" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#677b6f;fontStyle=1;spacing=0;" value="PyMongo" vertex="1">
+          <mxGeometry height="25" width="118" x="879" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="v27" edge="1" parent="1" source="flask" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1.0;exitY=0.125;entryX=0.0;entryY=0.8507462686567164;" target="cloud" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="936" y="440" />
+              <mxPoint x="936" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v28" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#677b6f;fontStyle=1;spacing=0;" value="Upload&#xa;/ URL" vertex="1">
+          <mxGeometry height="45" width="54" x="944" y="353" as="geometry" />
+        </mxCell>
+        <mxCell id="v29" edge="1" parent="1" source="browser" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="cloud" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v30" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#677b6f;fontStyle=1;spacing=0;" value="Image GET" vertex="1">
+          <mxGeometry height="23" width="125" x="875" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="v31" edge="1" parent="1" source="flask" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2;strokeColor=#677b6f;endArrow=block;endFill=1;startArrow=none;startFill=1;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;" target="insights" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#677b6f;fontStyle=1;spacing=0;" value="Results" vertex="1">
+          <mxGeometry height="24" width="56" x="354" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="v33" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=22;fontColor=#153d30;fontStyle=1;spacing=0;" value="Image binaries stay in Cloudinary; MongoDB stores URL strings in products.images." vertex="1">
+          <mxGeometry height="35" width="1312" x="44" y="641" as="geometry" />
+        </mxCell>
+        <mxCell id="v34" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=18;fontColor=#677b6f;fontStyle=0;spacing=0;" value="The browser uploads through Flask; supported signatures are PNG, JPEG and WebP (up to 4 MB).&#xa;Direct HTTPS image URLs are also supported. Cloudinary credentials remain server-side." vertex="1">
+          <mxGeometry height="60" width="1312" x="44" y="687" as="geometry" />
+        </mxCell>
+        <mxCell id="footrule" parent="1" style="rounded=0;arcSize=8;fillColor=#dbe5db;strokeColor=#dbe5db;strokeWidth=1.5;html=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1312" x="44" y="787" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

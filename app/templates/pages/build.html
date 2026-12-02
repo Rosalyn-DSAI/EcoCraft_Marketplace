@@ -24,9 +24,9 @@
           The technology, decisions and development behind EcoCraft.
         </p>
         <p class="story-hero-note">
-          From the first interaction in a customer's browser to information
-          stored in MongoDB, every layer works together to bring the marketplace
-          to life.
+          From the first interaction in a customer's browser to the information
+          stored in MongoDB and the images hosted on Cloudinary, every part of
+          the application works together to bring the marketplace to life.
         </p>
       </div>
       <div class="story-build-index" aria-hidden="true">
@@ -41,42 +41,58 @@
           <h2>Five ideas that brought the pieces together.</h2>
         </div>
         <p>
-          A conceptual view of the work—not a dated project timeline.
+          Five stages of development, from the initial marketplace concept to
+          a working, data-driven application.
         </p>
       </div>
       <ol class="story-journey">
         <li>
           <span class="story-journey-number">01</span>
           <h3>The Idea</h3>
-          <p>Define the marketplace, its users and the experiences it should support.</p>
+          <p>
+            Define the marketplace, identify its users and understand the
+            experiences it should support.
+          </p>
         </li>
         <li>
           <span class="story-journey-number">02</span>
           <h3>The Foundation</h3>
-          <p>Shape MongoDB collections, document structures, relationships and rules.</p>
+          <p>
+            Design MongoDB collections, document structures, relationships and
+            validation rules.
+          </p>
         </li>
         <li>
           <span class="story-journey-number">03</span>
           <h3>Bringing It to Life</h3>
-          <p>Connect the browser experience to the Python and Flask application.</p>
+          <p>
+            Connect the browser interface to the Python and Flask application,
+            MongoDB Atlas and Cloudinary.
+          </p>
         </li>
         <li>
           <span class="story-journey-number">04</span>
           <h3>Connecting Experiences</h3>
-          <p>Bring customer, artist and administrator workflows into one system.</p>
+          <p>
+            Bring customer shopping, artist product management and
+            administrator oversight into one connected system.
+          </p>
         </li>
         <li>
           <span class="story-journey-number">05</span>
           <h3>Refining the Experience</h3>
-          <p>Test interactions, improve the interface and introduce analytics.</p>
+          <p>
+            Test marketplace interactions, improve the user interface and
+            transform stored data into meaningful insights.
+          </p>
         </li>
       </ol>
     </section>
 
     <section class="story-section story-stack-section">
       <div class="story-section-heading">
-        <p class="story-overline">THREE LAYERS, WORKING TOGETHER</p>
-        <h2>Each layer has a part to play.</h2>
+        <p class="story-overline">THE TECHNOLOGY BEHIND ECOCRAFT</p>
+        <h2>Each has a part to play.</h2>
       </div>
       <div class="story-stack">
         <article class="story-stack-row">
@@ -86,21 +102,23 @@
             <h3>HTML, CSS &amp; JavaScript</h3>
           </div>
           <p>
-            The Flask-served frontend brings product discovery, shopping,
-            artist tools and administration into an interactive browser
-            experience.
+            HTML provides the structure of the marketplace, CSS defines its
+            visual appearance, and JavaScript supports interactive browsing,
+            product filtering, cart management and communication with the
+            application APIs.
           </p>
         </article>
         <article class="story-stack-row">
           <span class="story-stack-number">02</span>
           <div class="story-stack-title">
             <p>THE APPLICATION</p>
-            <h3>Python, Flask &amp; PyMongo</h3>
+            <h3>Python, Flask, Jinja2 &amp; PyMongo</h3>
           </div>
           <p>
-            Flask receives API requests, applies validation and permissions,
-            and coordinates the marketplace's business rules. PyMongo connects
-            the application to MongoDB.
+            Python handles application logic and analytical calculations.
+            Flask manages API requests, authentication and validation, while
+            Jinja2 renders HTML templates on the server. PyMongo connects the
+            application to MongoDB.
           </p>
         </article>
         <article class="story-stack-row">
@@ -110,8 +128,23 @@
             <h3>MongoDB Atlas</h3>
           </div>
           <p>
-            The cloud-hosted NoSQL database stores the users, products, carts,
-            orders and reviews that support marketplace workflows.
+            The cloud-hosted NoSQL database stores users, products, carts,
+            orders and reviews. Embedded documents, references, validation
+            rules and aggregation pipelines support marketplace operations
+            and analytical insights.
+          </p>
+        </article>
+        <article class="story-stack-row">
+          <span class="story-stack-number">04</span>
+          <div class="story-stack-title">
+            <p>THE VISUAL ASSETS</p>
+            <h3>Cloudinary</h3>
+          </div>
+          <p>
+            Cloudinary hosts uploaded product images. Flask validates and
+            securely uploads images, while MongoDB stores the resulting image
+            URLs, allowing product photographs to be displayed throughout the
+            marketplace.
           </p>
         </article>
       </div>
@@ -138,6 +171,84 @@
           response returning to the browser.
         </figcaption>
       </figure>
+    </section>
+
+    <section class="story-section story-architecture story-architecture-detail">
+      <div class="story-architecture-heading">
+        <p class="story-overline">BEHIND THE CONNECTIONS</p>
+        <h2>A closer look at the architecture.</h2>
+        <p>
+          Behind the marketplace interface is a connected system of
+          technologies that handles requests, manages data, hosts product
+          images and supports marketplace operations. Flask processes requests
+          and applies application rules, Jinja2 renders HTML templates,
+          PyMongo connects the application to MongoDB Atlas, and Cloudinary
+          hosts uploaded product images.
+        </p>
+      </div>
+      <figure class="story-architecture-figure story-technical-diagram">
+        <img
+          src="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_System_Architecture.svg') }}"
+          alt="EcoCraft system architecture showing marketplace users, the browser, Flask and Jinja2 application services, MongoDB Atlas through PyMongo, and Cloudinary image hosting."
+          width="1400"
+          height="840"
+        />
+        <figcaption>
+          <span>
+            EcoCraft system architecture, showing the relationships between
+            marketplace users, the browser, application services, MongoDB Atlas
+            and Cloudinary.
+          </span>
+          <a
+            href="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_System_Architecture.svg') }}"
+            target="_blank"
+            rel="noopener"
+          >
+            View full-size architecture diagram
+          </a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="story-section story-workflow">
+      <div class="story-workflow-heading">
+        <p class="story-overline">FROM CREATION TO INTELLIGENCE</p>
+        <h2>Every creation has <em>a journey.</em></h2>
+        <p>
+          A product's journey begins with an artist's creation and extends
+          beyond its purchase. From image uploads and product approval to
+          checkout, inventory management and order fulfillment, every
+          interaction contributes to the information that supports marketplace
+          decisions.
+        </p>
+      </div>
+      <figure class="story-workflow-figure story-technical-diagram">
+        <img
+          src="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_Marketplace_Workflow.svg') }}"
+          alt="Marketplace workflow from artist listing and Cloudinary image upload through MongoDB storage, administrator approval, customer checkout, inventory updates, artist shipping and analytics."
+          width="1400"
+          height="860"
+        />
+        <figcaption>
+          <span>EcoCraft marketplace workflow, from product creation through fulfillment and analytics.</span>
+          <a
+            href="{{ url_for('static',filename='images/project/technical-diagrams/EcoCraft_Marketplace_Workflow.svg') }}"
+            target="_blank"
+            rel="noopener"
+          >
+            View full-size marketplace workflow diagram
+          </a>
+        </figcaption>
+      </figure>
+      <div class="story-workflow-close">
+        <h3>From everyday operations to informed decisions.</h3>
+        <p>
+          MongoDB maintains the records behind these interactions. Artist
+          Insights helps individual artists understand their performance, while
+          MarketPulse gives administrators a broader view of marketplace
+          activity, growth and sales.
+        </p>
+      </div>
     </section>
 
     <nav class="story-next" aria-label="Continue exploring the project">
