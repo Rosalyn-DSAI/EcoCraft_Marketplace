@@ -1,21 +1,37 @@
-# EcoCraft - Sustainable Marketplace
+<div align="center">
+  <img src="app/static/images/logo/Logo.png" alt="EcoCraft Marketplace logo" width="250">
 
-EcoCraft is a web marketplace for handmade and sustainably made products. Artists can create and manage listings, customers can shop and leave reviews, and administrators can approve artists and products before they appear in the catalog.
+  # EcoCraft Marketplace
 
-We built EcoCraft for our NoSQL database project. The focus is on using MongoDB through a working web application—not entering CRUD commands manually in Compass. The interface talks to a Python/Flask backend, which handles validation, permissions, and MongoDB operations using PyMongo.
+  **A little craft. A lot of heart. A world of wonder.**
 
-> **Course project:** Checkout creates a demo order and updates inventory; it does not collect payments. The shared database also protects the original seeded records from demo edits.
+  A sustainable marketplace for thoughtful, handmade and earth-friendly products.
+
+  ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-234B3A?logo=flask&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB%20Atlas-39734B?logo=mongodb&logoColor=white) ![PyMongo](https://img.shields.io/badge/PyMongo-4E7758) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?logo=cloudinary&logoColor=white)
+
+  DSA 5600 | NoSQL Database Systems | University of Central Missouri
+</div>
+
+![EcoCraft public landing page](docs/screenshots/01.%20Public%20landing%20page.png)
+
+## Project overview
+
+EcoCraft connects independent makers with customers interested in handmade, upcycled and earth-inspired products. We built a working marketplace to explore how a document database supports an application's complete data lifecycle, from creating a product listing to purchasing, fulfilling and reviewing an order, and analyzing marketplace activity.
+
+MongoDB is suited to the different shapes of user profiles and product information, embedded order items and historical snapshots. References connect records with independent lifecycles, and aggregation makes it possible to summarize marketplace data without relying on hardcoded dashboard values.
+
+Checkout is a coursework demonstration: it creates an order and updates inventory, but does not process real payments.
 
 ## What you can do
 
 | Role | Main actions |
 | --- | --- |
-| Visitor | Browse approved products, search by keyword, filter by category, material or sustainability practice, sort and set a price range, and read reviews. |
+| Visitor | Browse approved products, search by keyword, filter by category, material or sustainability practice, sort and set a price range, and read review. Maker-specific product results require sign-in. |
 | Customer | Register, sign in, manage a cart, place demo orders, cancel eligible unshipped items, and manage reviews of purchased products. |
 | Artist | Register for approval, sign in after approval, create/edit/delete eligible listings, add product photos, and update shipping progress for their own order items. |
 | Admin | Review artist applications (request documents, then approve, reject, or ask for more info), review new products, approve and list them with a commission rate, and view MarketPulse analytics. |
 
-The admin **MarketPulse** dashboard shows marketplace growth, revenue, and performance analytics with a global date-range selector. It currently runs on mock data (`USE_MOCK` in `marketpulse-data.js`).
+The admin **MarketPulse** dashboard shows marketplace growth, revenue, and performance analytics with a global date-range selector. It retrieves data from MongoDB through the administrator analytics endpoints, with additional calculations and rankings performed in Python.
 
 ## Built with
 
@@ -100,6 +116,11 @@ Our database uses five collections:
 
 The project uses references between collections where data has an independent lifecycle, and embedding where related information is normally retrieved together. MongoDB validators and indexes enforce additional constraints, including unique emails and cart ownership.
 
+## Testing and verification
+
+EcoCraft was tested through automated regression tests, browser checks and manual marketplace workflow verification. All 32 automated regression tests passed, covering core marketplace functionality and MarketPulse analytics. Automated tests used simulated database operations to protect the shared MongoDB Atlas database.
+
+
 ## Project files
 
 ```text
@@ -138,4 +159,13 @@ EcoCraft is a local coursework application, not a public shopping service. Key l
 - It does not provide password recovery, returns/refunds, or production audit logging.
 - For a shared class demo, use only records the team has approved for testing.
 - Keep the Atlas and Cloudinary secrets out of shared files and chat messages.
+
+## The hands behind EcoCraft
+
+| Team member | Contributions |
+| --- | --- |
+| [Kavya Kalidindi](https://github.com/KAVYADINDI) | Full-Stack Developer & Project Coordinator: marketplace concept, model and backend refinement, commerce workflows, MarketPulse, integrity and team coordination. |
+| [Rosalyn Ezeako](https://github.com/Rosalyn-DSAI) | Full-Stack Development, UI/UX Design & Technical Documentation: initial application design and backend foundation, CRUD and role-based workflows, database integration, interface design and refinement, testing and technical diagrams. |
+| [Ruyi Gai](https://github.com/RuyiGai) | Database Design, Data Management & Automation: MongoDB design and creation, data creation and import, automation and database testing. |
+| Keelan Schmidt | Database Support & Data Integration: supported real-time data insertion into MongoDB. |
 

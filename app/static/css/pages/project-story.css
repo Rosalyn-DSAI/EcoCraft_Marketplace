@@ -815,47 +815,77 @@
   color: var(--muted);
   font-size: 13px;
 }
-.project-page .story-profile-placeholder {
+.project-page.story-page--team .story-team-profile {
   display: grid;
   grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
   gap: clamp(28px, 6vw, 80px);
   align-items: center;
   padding: 28px 0;
   border-top: 1px solid var(--line);
+}
+.project-page.story-page--team .story-team-profile:last-child {
   border-bottom: 1px solid var(--line);
 }
-.project-page .story-profile-art {
+.project-page.story-page--team .story-team-profile:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+}
+.project-page.story-page--team .story-profile-art {
   width: min(100%, 340px);
+  aspect-ratio: 1;
   justify-self: center;
+  overflow: hidden;
   background: #e8eee4;
   border-radius: 50%;
 }
-.project-page .story-profile-art img {
+.project-page.story-page--team .story-profile-art img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
 }
-.project-page .story-profile-copy h3 {
+.project-page.story-page--team .story-profile-art--kavya img {
+  object-position: center 35%;
+}
+.project-page.story-page--team .story-profile-art--rosalyn img {
+  object-position: center 32%;
+}
+.project-page.story-page--team .story-profile-art--ruyi img {
+  object-position: center 27%;
+}
+.project-page.story-page--team .story-team-profile:nth-of-type(even) .story-profile-art {
+  grid-column: 2;
+  grid-row: 1;
+}
+.project-page.story-page--team .story-team-profile:nth-of-type(even) .story-profile-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+.project-page.story-page--team .story-profile-copy h3 {
   margin: 0;
   font: normal clamp(28px, 3.5vw, 43px)/1.1 Georgia, serif;
 }
-.project-page .story-profile-role {
+.project-page.story-page--team .story-profile-role {
   margin: 9px 0;
   color: var(--terracotta);
   font-size: 12px;
   font-weight: 750;
 }
-.project-page .story-profile-copy > p:not(.story-overline, .story-profile-role) {
+.project-page.story-page--team .story-profile-copy > p:not(.story-overline, .story-profile-role, .story-profile-links) {
   max-width: 550px;
   color: var(--muted);
   font-size: 13px;
 }
-.project-page .story-profile-links {
+.project-page.story-page--team .story-profile-links {
+  margin: 14px 0 0;
   color: var(--forest);
   font-size: 11px;
   text-decoration: underline;
   text-decoration-color: #bdcdbd;
   text-underline-offset: 3px;
+}
+.project-page.story-page--team .story-profile-links a {
+  color: inherit;
 }
 .project-page .story-closing {
   padding: clamp(36px, 6vw, 78px);
@@ -1478,11 +1508,17 @@
   .project-page .story-contribution-list h2 {
     font-size: 24px;
   }
-  .project-page .story-profile-placeholder {
+  .project-page.story-page--team .story-team-profile,
+  .project-page.story-page--team .story-team-profile:nth-of-type(even) {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
-  .project-page .story-profile-art {
+  .project-page.story-page--team .story-team-profile:nth-of-type(even) .story-profile-art,
+  .project-page.story-page--team .story-team-profile:nth-of-type(even) .story-profile-copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .project-page.story-page--team .story-profile-art {
     width: min(100%, 260px);
   }
 }

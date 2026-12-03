@@ -569,29 +569,57 @@ docs = db.products.aggregate(pipeline)</code></pre>
       </figure>
       <div class="story-marketpulse-pipelines">
         <article>
-          <span class="story-insight-index">A / REVENUE AND COMMISSION TRENDS</span>
-          <h3>Orders by local calendar date.</h3>
+          <span class="story-insight-index">A / CROSS-COLLECTION ANALYTICS</span>
+          <h3>Understanding marketplace performance.</h3>
           <p>
-            MongoDB filters orders by date and uses
-            <code>$dateToString</code> within <code>$project</code> to derive
-            the local calendar date. Python processes the returned order
-            items, calculates gross sales and commissions, and groups the
-            results into the applicable reporting periods.
+            MarketPulse implements cross-collection analytics by combining
+            MongoDB aggregations and targeted queries across orders, products,
+            reviews and users, with final calculations and ranking performed
+            in Python.
+          </p>
+          <p>The four collections contribute different information:</p>
+          <ul>
+            <li><code>orders</code>: shipped sales, quantities sold, revenue, commissions and last-sale dates.</li>
+            <li><code>products</code>: listing status, inventory, categories and product information.</li>
+            <li><code>reviews</code>: active customer ratings within the selected reporting period.</li>
+            <li><code>users</code>: artist information and pending artist approvals.</li>
+          </ul>
+          <p>
+            The combined results support the identification of top-performing
+            artists, products without sales, slow-moving products, high-selling
+            products with low ratings, artists with declining revenue and
+            pending artist approvals.
           </p>
           <details class="story-data-details story-pipeline-code">
-            <summary>View the orders aggregation code</summary>
-            <pre class="story-data-code"><code>def _orders(db, window):
-    lo = window['prev_lo'] if window['compare'] else window['lo']
-    return db.orders.aggregate([
-        {'$match': {'createdAt': {'$gte': lo, '$lt': window['hi']}}},
-        {'$project': {
-            'createdAt': 1, 'items': 1,
-            'localDay': {'$dateToString': {
-                'format': '%Y-%m-%d', 'date': '$createdAt',
-                'timezone': window['timezone'],
-            }},
-        }},
-    ])</code></pre>
+            <summary>View the cross-collection processing flow</summary>
+            <div>
+              <p><strong>Orders aggregation</strong></p>
+              <ul>
+                <li><code>$match</code></li>
+                <li><code>$project</code></li>
+                <li>Active and shipped-item analysis</li>
+              </ul>
+              <p><strong>Last-sale aggregation</strong></p>
+              <ul>
+                <li><code>$match</code></li>
+                <li><code>$unwind</code></li>
+                <li><code>$match</code></li>
+                <li><code>$group</code> with <code>$max</code></li>
+              </ul>
+              <p><strong>Supporting collection queries</strong></p>
+              <ul>
+                <li><code>products.find()</code></li>
+                <li><code>reviews.find()</code></li>
+                <li><code>users.find()</code> / <code>count_documents()</code></li>
+              </ul>
+              <p><strong>Python</strong></p>
+              <ul>
+                <li>Combines the returned results.</li>
+                <li>Calculates performance metrics.</li>
+                <li>Ranks products and artists.</li>
+                <li>Identifies products and artists requiring administrative attention.</li>
+              </ul>
+            </div>
           </details>
         </article>
         <article>

@@ -169,6 +169,14 @@
   letter-spacing: 0.04em;
 }
 
+#page-dashboard #workspace-profile .customer-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
 #page-dashboard #workspace-profile .account-layout {
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
@@ -269,6 +277,10 @@
 }
 
 @media (max-width: 760px) {
+  #page-dashboard #workspace-profile .customer-profile-actions {
+    align-self: flex-end;
+  }
+
   #page-dashboard #workspace-profile .customer-account-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 13px;

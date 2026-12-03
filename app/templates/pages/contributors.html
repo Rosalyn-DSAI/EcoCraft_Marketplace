@@ -28,11 +28,10 @@
       <figure class="story-art story-art--team">
         <img
           src="{{ url_for('static',filename='images/project/team/profile-placeholder.svg') }}"
-          alt="Illustrated portrait placeholder, ready to be replaced with a confirmed EcoCraft team member photograph."
+          alt="Illustrated profile representing the EcoCraft team."
           width="720"
           height="720"
         />
-        <figcaption>Team portrait placeholder — replace when approved photos are available.</figcaption>
       </figure>
     </header>
 
@@ -100,29 +99,92 @@
           <h2>People make the work their own.</h2>
         </div>
         <p>
-          Names, portraits, roles and individual contributions will be added
-          once the team has confirmed them.
+          Meet the people whose skills and contributions helped bring EcoCraft
+          to life.
         </p>
       </div>
-      <article class="story-profile-placeholder">
-        <div class="story-profile-art">
+      <article class="story-team-profile">
+        <div class="story-profile-art story-profile-art--kavya">
           <img
-            src="{{ url_for('static',filename='images/project/team/profile-placeholder.svg') }}"
-            alt=""
-            width="720"
-            height="720"
+            src="{{ url_for('static',filename='images/project/team/Kavya.webp') }}"
+            alt="Portrait of Kavya Kalidindi"
           />
         </div>
         <div class="story-profile-copy">
-          <p class="story-overline">REUSABLE PROFILE PLACEHOLDER</p>
-          <h3>Team member name to be added</h3>
-          <p class="story-profile-role">Role or area of contribution to be confirmed</p>
+          <h3>Kavya Kalidindi</h3>
+          <p class="story-profile-role">Full-Stack Developer &amp; Project Coordinator</p>
           <p>
-            Add an approved photograph and a short description of this person's
-            contribution here. Duplicate this profile layout only for
-            confirmed team members.
+            Proposed the EcoCraft marketplace concept and contributed to
+            refining its database models, application structure and backend
+            business logic. Implemented and enhanced core commerce workflows,
+            including transactional checkout, inventory management, order
+            snapshots, commissions and fulfillment. Designed and developed
+            MarketPulse analytics and strengthened data integrity and access
+            control. Supported team coordination, task allocation and project
+            delivery.
           </p>
-          <span class="story-profile-links">Optional: LinkedIn · GitHub</span>
+          <p class="story-profile-links">
+            <a href="https://github.com/KAVYADINDI" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
+        </div>
+      </article>
+      <article class="story-team-profile">
+        <div class="story-profile-art story-profile-art--rosalyn">
+          <img
+            src="{{ url_for('static',filename='images/project/team/Rosalyn.webp') }}"
+            alt="Portrait of Rosalyn Ezeako"
+          />
+        </div>
+        <div class="story-profile-copy">
+          <h3>Rosalyn Ezeako</h3>
+          <p class="story-profile-role">Full-Stack Development, UI/UX Design &amp; Technical Documentation</p>
+          <p>
+            Responsible for establishing EcoCraft's initial application design
+            and backend foundation using Python, Flask and PyMongo. Implemented
+            core marketplace functionality, CRUD operations, role-based access
+            and database integration. Designed and refined the customer,
+            artist and administrator interfaces, alongside application testing,
+            technical diagrams and project documentation.
+          </p>
+          <p class="story-profile-links">
+            <a href="https://github.com/Rosalyn-DSAI" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
+        </div>
+      </article>
+      <article class="story-team-profile">
+        <div class="story-profile-art story-profile-art--ruyi">
+          <img
+            src="{{ url_for('static',filename='images/project/team/Ruyi.webp') }}"
+            alt="Portrait of Ruyi Gai"
+          />
+        </div>
+        <div class="story-profile-copy">
+          <h3>Ruyi Gai</h3>
+          <p class="story-profile-role">Database Design, Data Management &amp; Automation</p>
+          <p>
+            Responsible for designing and creating EcoCraft's MongoDB database,
+            including data creation, import and automation, as well as database
+            testing to support the application's functionality.
+          </p>
+          <p class="story-profile-links">
+            <a href="https://github.com/RuyiGai" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
+        </div>
+      </article>
+      <article class="story-team-profile">
+        <div class="story-profile-art story-profile-art--keelan">
+          <img
+            src="{{ url_for('static',filename='images/project/team/profile-placeholder.svg') }}"
+            alt="Illustrated EcoCraft profile portrait for Keelan Schmidt"
+          />
+        </div>
+        <div class="story-profile-copy">
+          <h3>Keelan Schmidt</h3>
+          <p class="story-profile-role">Database Support &amp; Data Integration</p>
+          <p>
+            Contributed to EcoCraft's database operations by supporting
+            real-time data insertion into MongoDB.
+          </p>
         </div>
       </article>
     </section>
