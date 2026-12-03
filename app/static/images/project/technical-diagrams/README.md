@@ -1,52 +1,35 @@
-# ECOCRAFT TECHNICAL DIAGRAMS
+# EcoCraft Technical Diagrams
 
-This folder contains six technical diagrams that illustrate EcoCraft's system architecture, marketplace workflow, MongoDB document relationships and analytical processes.
+This folder contains six technical diagrams illustrating EcoCraft's system architecture, marketplace workflow, MongoDB document relationships and analytical processes.
 
-The diagrams are featured in two sections of the EcoCraft website:
+The diagrams are featured in two sections of the EcoCraft website.
 
-## HOW IT CAME TOGETHER
+## How It Came Together
 
-**01. System Architecture**
+| Diagram | Description |
+| --- | --- |
+| [01. System Architecture](EcoCraft_System_Architecture.svg) | Connections between marketplace users, the web interface, Flask, Python, Jinja2, PyMongo, MongoDB Atlas and Cloudinary. |
+| [02. Marketplace Workflow](EcoCraft_Marketplace_Workflow.svg) | Product listing, approval, checkout, inventory updates, order fulfillment and marketplace analytics. |
 
-Illustrates the connections between marketplace users, the web interface, Flask, Python, Jinja2, PyMongo, MongoDB Atlas and Cloudinary.
+## From Documents to Insights
 
-**02. Marketplace Workflow**
+| Diagram | Description |
+| --- | --- |
+| [03. Database Relationships](EcoCraft_Database_Relationships.svg) | Logical document references and embedded structures across the five MongoDB collections: users, products, cart, orders and reviews. |
+| [04. Catalog Aggregation](EcoCraft_Catalog_Aggregation.svg) | Product eligibility filtering, category grouping, product counts and average prices. |
+| [05. Artist Insights Pipeline](EcoCraft_Artist_Insights_Pipeline.svg) | MongoDB aggregation and Python calculations for artist performance, sales, commissions and estimated payouts. |
+| [06. MarketPulse Pipeline](EcoCraft_MarketPulse_Pipeline.svg) | Analytical processes supporting marketplace sales trends, commissions and the identification of slow-moving products. |
 
-Illustrates the product journey from artist listing and approval through customer checkout, inventory updates, order fulfillment and marketplace analytics.
+## File formats and locations
 
-## FROM DOCUMENTS TO INSIGHTS
+| Format | Location | Purpose |
+| --- | --- | --- |
+| SVG | [`app/static/images/project/technical-diagrams/`](./) | Diagrams displayed on the website. |
+| Draw.io | [`docs/technical-diagrams/`](../../../../../docs/technical-diagrams/) | Editable diagram source files. |
 
-**03. Database Relationships**
+The editable files can be opened using [diagrams.net](https://app.diagrams.net/) or the Draw.io extension in Visual Studio Code.
 
-Illustrates the logical document references and embedded structures across the five MongoDB collections: users, products, cart, orders and reviews.
-
-**04. Catalog Aggregation**
-
-Illustrates how MongoDB filters eligible products, groups them by category and calculates product counts and average prices.
-
-**05. Artist Insights Pipeline**
-
-Illustrates how MongoDB aggregation and Python calculations support individual artist performance analysis, sales, commissions and estimated payouts.
-
-**06. MarketPulse Pipeline**
-
-Illustrates the analytical processes supporting marketplace sales trends, commissions and the identification of slow-moving products.
-
-## FILE FORMATS AND LOCATIONS
-
-**SVG diagrams**
-
-Location: `app/static/images/project/technical-diagrams/`
-
-These files are used to display the technical diagrams on the EcoCraft website.
-
-**Editable Draw.io source files**
-
-Location: `docs/technical-diagrams/`
-
-These files can be opened and edited using diagrams.net or the Draw.io extension in Visual Studio Code.
-
-## DESIGN AND TECHNICAL ACCURACY
+## Design and technical accuracy
 
 The diagrams follow EcoCraft's existing visual identity and represent the application's architecture, database structures and implemented analytical processes.
 

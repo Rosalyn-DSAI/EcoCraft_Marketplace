@@ -9,8 +9,8 @@ This document describes how EcoCraft is built. Business rules and scope are in [
 Routes are grouped by function under `app/routes/`:
 - `health.py`: `/api/health` and `/api/health/db`.
 - `auth.py`: registration, login, and the signed-in profile and address (`/api/auth/...`).
-- `admin/`: `common.py` (blueprint and admin guard), `artists.py` (onboarding list), and `moderation.py` (artist transitions, product review, sustainability).
-- `shop/`: `catalog.py` (public catalog and makers), `artist_products.py` (artist listings and uploads), `cart.py`, `orders.py` (checkout, history, shipping, cancellation), `reviews.py`, `insights.py` (artist KPIs and category analytics), and `common.py` (shared eligibility helpers).
+- `admin/`: `common.py` (blueprint and admin guard), `artists.py` (onboarding list), `moderation.py` (artist transitions, product review, sustainability), and `admin_insights.py` (MarketPulse Growth and Performance).
+- `shop/`: `catalog.py` (public catalog and makers), `artist_products.py` (artist listings and uploads), `cart.py`, `orders.py` (checkout, history, shipping, cancellation), `reviews.py`, `artist_insights.py` (artist KPIs; category and material analytics are in `catalog.py`), and `common.py` (shared eligibility helpers).
 - `app/image_uploads.py` holds the Cloudinary adapter used by the image upload route.
 - The root `GET /` route is defined in `app/__init__.py`, outside the `/api` prefix.
 
@@ -31,7 +31,7 @@ The marketplace template extends `base.html` and includes shared and page-specif
 The application uses one MongoDB database. Collections and their relationships:
 - `users` embeds personal and artist profile data, including the onboarding state.
 - `products.artistId` references its artist.
-- `cart` embeds item references and quantities, with one document per customer.
+- `cart` embeds item references and quantities, with at most one document per customer.
 - `orders` embeds item-level financial and shipping data and a `productSnapshot` (title, image, artist), so historical purchases keep their original details.
 - `reviews` references its customer, product, and purchased order.
 
@@ -56,14 +56,79 @@ Checkout returns **201** with the full order, including `createdAt` (UTC) and ea
 
 Cancellation and shipping each run their checks and writes in a transaction. Cancellation restores stock, marks the item cancelled, and recalculates totals and status together. Rejected requests return before any write, so they leave no partial change. Order status and totals are computed by `app/domain/orders.py`.
 
-Cart add and quantity operations are read-modify-write updates on an embedded array and run outside a transaction. Concurrent cart edits are not guaranteed to be safe. This needs separate testing.
+Cart add, quantity and remove operations use optimistic concurrency checks against the stored cart snapshot. Conflicts return an error rather than silently overwriting newer changes. Checkout also checks the cart revision and conditionally deletes the matching snapshot within its transaction. Live concurrent-request behavior still requires integration testing.
 
 ## Aggregation
 
-`GET /api/analytics/categories` runs a MongoDB `$match` on approved, listed products, then `$group` by category (count and average price), `$sort`, and `$limit` to 30 groups. `GET /api/analytics/materials` uses the same match, `$unwind`s `materials`, groups distinct values, sorts by use, and limits to 40. Grouping happens in MongoDB, not in browser or Python code.
+`GET /api/analytics/categories` runs a MongoDB `$match` on approved, listed, non-inactive products with positive inventory and eligible artists, then `$group` by category (count and average price), `$sort`, and `$limit` to 30 groups. `GET /api/analytics/materials` uses the same match, `$unwind`s `materials`, groups distinct values, sorts by use, and limits to 40. Grouping happens in MongoDB, not in browser or Python code.
+
+### Artist Insights and MarketPulse
+
+`GET /api/orders/insights` uses `$match`, `$unwind`, `$match`, `$project` on `orders` to retrieve the selected artist's items by order creation date. Python groups order items, computes gross sales, stored commission and estimated payout for active shipped items, and ranks products. An equal-length previous period is calculated for comparison.
+
+`GET /api/admin/analytics/growth` and `/api/admin/analytics/performance` retrieve database-backed analytics. Growth uses `$match` and `$project` with `$dateToString` to obtain local calendar dates. Python calculates sales and commission from active shipped items. Performance combines order aggregations with targeted queries against `products`, `reviews` and `users`; it is not a single `$lookup` pipeline. The last-sale aggregation groups qualifying shipped items by product and takes `$max` of order `createdAt`. Python identifies slow movers using current inventory and a 60-day threshold, including never-sold products. See [API reference](API_CONTRACT.md#marketpulse-analytics) for reporting rules and limitations.
+
+New artist counts reflect currently approved artists registered within the reporting period, not approval timestamps. MarketPulse current product counts do not apply all storefront eligibility rules. Current-state metrics cannot reconstruct past approval, listing or item states.
+
+### Technical diagrams and storytelling pages
+
+The six [SVG diagrams](../app/static/images/project/technical-diagrams/) are displayed on How It Came Together and From Documents to Insights; their [editable sources](technical-diagrams/) are maintained in Draw.io. The latter page also explains document modeling, CRUD, checkout and the cross-collection MarketPulse processing flow. The Hands Behind EcoCraft contains four team profiles. The customer Account page includes Back to shop, and the Shop by filters use independent collapsible sections.
 
 ## Test and utility boundaries
 
-The repository has no automated test suite. Verification is manual, in the browser, against the configured app and database.
+No automated suite is tracked in the supplied repository. The local December 1 regression report records 29 passing mocked tests and fixture-based browser checks. These results apply to the earlier tested version; repeat the local suite and authorized integration checks for the current version. Mocked tests do not establish live transaction behavior.
 
 The shared-admin utility (`scripts_admin/create_shared_admin.py`) performs one confirmed insert into `ecocraft`. Do not run it during routine checks.
+
+
+## Architecture and workflow diagrams
+
+![EcoCraft system architecture](../app/static/images/project/technical-diagrams/EcoCraft_System_Architecture.svg)
+
+| Technology | Purpose |
+| --- | --- |
+| HTML, CSS and JavaScript | Browser interface, interaction and API requests |
+| Jinja2 | Server-side HTML template rendering within Flask |
+| Python and Flask | Routes, validation, authorization, business logic and analytics |
+| PyMongo | Programmatic database queries, aggregation and transactions |
+| MongoDB Atlas | Hosted document database |
+| JWT | Signed access tokens with role and account checks on protected requests |
+| Cloudinary | Optional product photo hosting; MongoDB stores HTTPS image URLs |
+
+The browser communicates with Flask using same-origin API requests. Flask connects to MongoDB through PyMongo; database and Cloudinary credentials remain server-side.
+
+### Marketplace workflow
+
+![Marketplace workflow](../app/static/images/project/technical-diagrams/EcoCraft_Marketplace_Workflow.svg)
+
+Approved artists submit products for moderation. Administrators approve and list eligible products with a commission rate. Customers discover products and place demo orders; artists fulfill their own order items. Shipped sales feed Artist Insights and MarketPulse.
+
+## Repository structure
+
+```text
+app/
+  __init__.py              Flask factory and blueprint registration
+  db.py                    MongoDB client and database helpers
+  security.py              JWT, role checks and write safeguards
+  image_uploads.py         Cloudinary image adapter
+  domain/                  Validation and business rules
+  routes/
+    auth.py                Registration, login and profile API
+    health.py              Service and database health checks
+    shop/                  Catalog, cart, orders, reviews, artist insights
+    admin/                 Onboarding, moderation and MarketPulse
+  static/                  CSS, JavaScript, images and SVG diagrams
+  templates/               Jinja2 pages and shared components
+docs/
+  screenshots/             Application showcase
+  technical-diagrams/      Editable Draw.io sources
+  API_CONTRACT.md          Endpoint and request documentation
+  ARCHITECTURE_AND_TECHNICAL_DESIGN.md
+  REQUIREMENTS.md
+  PRODUCT_IMAGE_UPLOAD.md
+reports/                   Atlas audit snapshot
+scripts_admin/             Opt-in shared admin utility
+.env.example               Configuration template
+requirements.txt           Runtime dependencies
+requirements-dev.txt       Development dependencies
+```
