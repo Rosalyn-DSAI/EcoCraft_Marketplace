@@ -169,3 +169,5 @@ EcoCraft is a local coursework application, not a public shopping service. Key l
 | [Ruyi Gai](https://github.com/RuyiGai) | Database Design, Data Management & Automation: MongoDB design and creation, data creation and import, automation and database testing. |
 | Keelan Schmidt | Database Support & Data Integration: supported real-time data insertion into MongoDB. |
 
+DSA 5600: NoSQL Database System, University of Central Missouri
+
