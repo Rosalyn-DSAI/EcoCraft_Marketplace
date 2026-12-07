@@ -10,3 +10,5 @@
 6. Inspect Artist Insights and administrator MarketPulse. Run read-only aggregation examples in Atlas to examine the database processing directly.
 
 Existing seeded listings can be browsed, but shared-database purchases require eligible newly registered artists and their products. Do not run the admin-creation utility or change existing records during routine checks.
+
+To run the demonstration against a separate MongoDB database, follow the [public MongoDB dataset copy guide](README_Public_MongoDB.md).
