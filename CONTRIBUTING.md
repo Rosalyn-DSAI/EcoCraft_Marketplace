@@ -4,7 +4,7 @@ EcoCraft is a shared class project. Please keep changes focused and review them 
 
 ## Before you start
 
-- Create a branch for your work instead of editing the main branch directly, then tell your teammates when it is ready to merge.
+- Create a branch for your work instead of editing the main branch directly, then tell other teammates when it is ready to merge.
 - Read the root [README](README.md), especially the database write safeguards.
 - Keep your personal `.env`, virtual environment and credentials on your computer.
 - Do not change or delete the original seeded Atlas records as part of a test.
@@ -31,4 +31,3 @@ The shared database is `ecocraft`. Only newly eligible demo accounts and their r
 
 Describe what changed, why it was needed, and how you tested it. Include screenshots only for user-interface changes, and make sure they do not reveal credentials, private customer details, or access tokens. Avoid committing generated files or outdated setup notes.
 
-The class team should agree on repository visibility, attribution and licensing before making the project public.
